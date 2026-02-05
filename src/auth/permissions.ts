@@ -1,0 +1,59 @@
+// Map of the permissions based on the user roles
+
+export const PERMISSIONS = {
+  // Navigation Permissions
+  VIEW_DASHBOARD: 'view_dashboard',
+  VIEW_AI_TOOLS: 'view_ai_tools',
+
+  // Action Permissions (for future use)
+  MANAGE_USERS: 'manage_users',
+  MANAGE_SETTINGS: 'manage_settings',
+  VIEW_GRADE_WITH_AI: 'view_grade_with_ai',
+} as const;
+
+export type Role =
+  | 'SUPER_ADMIN'
+  | 'DISTRICT_ADMIN'
+  | 'SCHOOL_ADMIN'
+  | 'EDUCATOR'
+  | 'STUDENT'
+  | 'INDIVIDUAL';
+
+export type District = string; // district_id
+
+// Role-based permissions mapping
+export const ROLE_PERMISSIONS: Record<Role, string[]> = {
+  SUPER_ADMIN: [
+    PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.VIEW_AI_TOOLS,
+    PERMISSIONS.MANAGE_USERS,
+    PERMISSIONS.MANAGE_SETTINGS,
+    PERMISSIONS.VIEW_GRADE_WITH_AI,
+  ],
+  DISTRICT_ADMIN: [
+    PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.VIEW_AI_TOOLS,
+    PERMISSIONS.MANAGE_SETTINGS,
+    PERMISSIONS.VIEW_GRADE_WITH_AI,
+  ],
+  SCHOOL_ADMIN: [
+    PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.VIEW_AI_TOOLS,
+    PERMISSIONS.VIEW_GRADE_WITH_AI,
+  ],
+  EDUCATOR: [
+    PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.VIEW_AI_TOOLS,
+    PERMISSIONS.VIEW_GRADE_WITH_AI,
+  ],
+  STUDENT: [
+    PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.VIEW_AI_TOOLS,
+    PERMISSIONS.VIEW_GRADE_WITH_AI,
+  ],
+  INDIVIDUAL: [
+    PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.VIEW_AI_TOOLS,
+    PERMISSIONS.VIEW_GRADE_WITH_AI,
+  ],
+};
